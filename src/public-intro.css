@@ -1,0 +1,31 @@
+.intro-screen { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: hidden; isolation: isolate; background: #05070b; color: #f7fbff; transition: opacity .48s ease, visibility .48s ease; }
+.intro-screen--leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+.intro-screen::before { content: ''; position: absolute; inset: 0; z-index: -3; background: radial-gradient(ellipse at 50% 42%, #12355d 0%, #071321 30%, #05070b 68%); animation: intro-scene-in 1.2s ease both; }
+.intro-screen::after { content: ''; position: absolute; z-index: -2; width: min(80vw, 650px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #1e8aff2e 0%, #0570c20d 42%, transparent 70%); filter: blur(3px); animation: intro-aura 3s ease both; }
+.intro-grid { position: absolute; inset: 0; z-index: -1; opacity: .16; background-image: linear-gradient(90deg, transparent 49.8%, #6bc2ff22 50%, transparent 50.2%), linear-gradient(#6bc2ff15 1px, transparent 1px); background-size: 100% 100%, 100% 84px; mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 72%, transparent); }
+.intro-content { display: flex; flex-direction: column; align-items: center; width: min(100%, 520px); padding: 24px; text-align: center; }
+.intro-scene { position: relative; display: grid; place-items: center; width: min(88vw, 390px); height: min(62vw, 315px); perspective: 1000px; }
+.intro-real-phones { position: absolute; width: min(58vw, 245px); height: min(78vw, 305px); object-fit: contain; filter: drop-shadow(0 32px 40px #000b) drop-shadow(0 0 30px #1687db38); transform: rotateX(4deg) rotateY(-8deg) rotateZ(-2deg) scale(.95); animation: intro-device-reveal 1.35s cubic-bezier(.17,.84,.25,1) .12s both; }
+.intro-device-fallback { width: 112px; height: 220px; border: 1px solid #79c9ff; border-radius: 26px; background: linear-gradient(135deg, #0b1a2d, #1674bd 55%, #b4e5ff); box-shadow: 0 30px 70px #000b; animation: intro-device-reveal 1s ease both; }
+.intro-light-line { position: absolute; z-index: 2; height: 2px; border-radius: 999px; background: linear-gradient(90deg, transparent, #bcecff, transparent); box-shadow: 0 0 14px #4fc8ff; opacity: 0; pointer-events: none; }
+.intro-light-line--one { width: 310px; transform: rotate(-17deg); animation: intro-sweep-one 1.3s ease .55s both; }
+.intro-light-line--two { width: 210px; transform: rotate(73deg); animation: intro-sweep-two 1.1s ease .9s both; }
+.intro-brand { position: relative; display: block; width: 210px; height: 78px; margin-top: 2px; animation: intro-brand-reveal .8s cubic-bezier(.2,.8,.2,1) 1.42s both; }
+.intro-brand img { display: block; width: 100%; height: 100%; object-fit: contain; filter: brightness(0) invert(1); }
+.intro-logo-piece { position: absolute; inset: 0; display: block; }
+.intro-logo-piece--one { clip-path: inset(0 75% 0 0); }.intro-logo-piece--two { clip-path: inset(0 50% 0 25%); }.intro-logo-piece--three { clip-path: inset(0 25% 0 50%); }.intro-logo-piece--four { clip-path: inset(0 0 0 75%); }
+.intro-tagline { margin: 8px 0 22px; color: #b5cbe0; font: 500 clamp(13px, 3vw, 16px)/1.4 Inter, system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; animation: intro-copy-reveal .8s ease 1.72s both; }
+.intro-progress { width: 112px; height: 2px; overflow: hidden; border-radius: 99px; background: #ffffff1f; animation: intro-copy-reveal .6s ease 1.88s both; }
+.intro-progress span { display: block; width: 100%; height: 100%; transform-origin: left; background: linear-gradient(90deg, #2587dd, #a5e9ff); box-shadow: 0 0 12px #49c7ff; animation: intro-progress 2.55s linear both; }
+.intro-caption { position: absolute; bottom: max(25px, env(safe-area-inset-bottom)); color: #668099; font: 600 9px/1 system-ui, sans-serif; letter-spacing: .3em; }.intro-caption span { padding: 0 8px; color: #45baff; }
+@keyframes intro-scene-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-aura { from { opacity: 0; transform: scale(.55); } 45% { opacity: 1; } to { opacity: .8; transform: scale(1); } }
+@keyframes intro-device-reveal { from { opacity: 0; transform: translateY(35px) rotateX(18deg) rotateY(-30deg) rotateZ(-8deg) scale(.72); filter: brightness(.35) blur(4px); } 60% { opacity: 1; filter: brightness(1.1) blur(0); } to { opacity: 1; transform: rotateX(4deg) rotateY(-8deg) rotateZ(-2deg) scale(.95); filter: brightness(1) blur(0); } }
+@keyframes intro-sweep-one { from { opacity: 0; transform: translateX(-150px) rotate(-17deg); } 35% { opacity: 1; } to { opacity: 0; transform: translateX(180px) rotate(-17deg); } }
+@keyframes intro-sweep-two { from { opacity: 0; transform: translateY(-120px) rotate(73deg); } 35% { opacity: 1; } to { opacity: 0; transform: translateY(140px) rotate(73deg); } }
+@keyframes intro-brand-reveal { from { opacity: 0; transform: translateY(16px) scale(.96); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes intro-copy-reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes intro-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 480px) { .intro-scene { height: 270px; } .intro-real-phones { width: 65vw; height: 78vw; } .intro-brand { width: 180px; height: 68px; } .intro-tagline { letter-spacing: .12em; } }
+@media (max-height: 600px) { .intro-content { transform: scale(.78); } }
+@media (prefers-reduced-motion: reduce) { .intro-screen, .intro-screen *, .intro-screen::before, .intro-screen::after { animation: none !important; transition: none !important; } .intro-screen--leaving { opacity: 0; } }

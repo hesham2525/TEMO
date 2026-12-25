@@ -1,0 +1,16 @@
+/* Arabic labels and clean navigation for the financial reports. */
+.page-heading:has(+ .tabs){margin-bottom:18px}
+.page-heading:has(+ .tabs)+.tabs{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:7px;margin-bottom:22px;background:#fff;border:1px solid #e8ebf0;border-radius:14px;box-shadow:0 6px 18px #17203308;scrollbar-width:thin}
+.page-heading:has(+ .tabs)+.tabs button{flex:0 0 auto;min-height:40px;padding:0 15px;border:1px solid transparent;border-radius:9px;background:transparent;color:#7c8799;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer;transition:.18s ease}
+.page-heading:has(+ .tabs)+.tabs button:hover{color:#2563eb;background:#f3f7ff}
+.page-heading:has(+ .tabs)+.tabs button.selected{color:#fff;background:#2563eb;border-color:#2563eb;box-shadow:0 5px 12px #2563eb2b}
+.page-heading:has(+ .tabs) .primary{display:none}
+.page-heading:has(+ .tabs)+.tabs button{font-size:0;min-width:110px}
+.page-heading:has(+ .tabs)+.tabs button:nth-child(1):after{content:'نظرة عامة';font-size:13px}
+.page-heading:has(+ .tabs)+.tabs button:nth-child(2):after{content:'التقرير اليومي';font-size:13px}
+.page-heading:has(+ .tabs)+.tabs button:nth-child(3):after{content:'التحصيلات اليومية';font-size:13px}
+.page-heading:has(+ .tabs)+.tabs button:nth-child(4):after{content:'التقرير الشهري';font-size:13px}
+.page-heading:has(+ .tabs)+.tabs button:nth-child(5):after{content:'تفاصيل التحصيلات';font-size:13px}
+.page-heading:has(+ .tabs)+.tabs button:nth-child(6):after{content:'المعاملات';font-size:13px}
+.page-heading:has(+ .tabs)+.tabs button:nth-child(7):after{content:'تفاصيل المصروفات';font-size:13px}
+@media(max-width:700px){.page-heading:has(+ .tabs)+.tabs{margin-inline:-4px}.page-heading:has(+ .tabs)+.tabs button{min-width:auto;padding-inline:13px}}
